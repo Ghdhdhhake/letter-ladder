@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Letter Ladder — climb one letter at a time</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header>
+    <h1>🪜 LETTER LADDER</h1>
+    <p class="tagline">Climb from one word to another — one letter at a time.</p>
+  </header>
+
+  <!-- Start screen: rules, controls, and the twist, all on screen. -->
+  <section id="screen-start">
+    <div class="card howto">
+      <h2>How to play</h2>
+      <p><strong>The twist:</strong> you don't guess a hidden word — you <em>build a bridge</em> between two words. Each rung changes exactly <strong>one letter</strong> and must be a real word.</p>
+      <ol>
+        <li>You are shown a <strong>start word</strong> and a <strong>target word</strong> (same length).</li>
+        <li>Type a word that differs from the last rung by <strong>one letter only</strong>. Example: COLD → CORD → WORD → WORM → WARM.</li>
+        <li>Reach the target in as few rungs as you can. <strong>Par</strong> is the shortest possible ladder.</li>
+        <li>3 rounds (4, 4, then 5 letters). Score = beating par, plus a speed bonus.</li>
+      </ol>
+      <p><strong>Controls:</strong> type on your keyboard and press <kbd>Enter</kbd>, or tap the letter tiles below. <kbd>Backspace</kbd> deletes.</p>
+      <button id="start-btn" class="big">▶ Start climbing</button>
+    </div>
+  </section>
+
+  <!-- Play screen -->
+  <section id="screen-play" hidden>
+    <div class="hud">
+      <span id="round-label">Round 1 / 3</span>
+      <span id="score-label">Score 0</span>
+      <span id="clock">0:00</span>
+    </div>
+    <div class="goals">
+      <div class="goal"><span class="goal-label">START</span><span id="start-word" class="goal-word"></span></div>
+      <div class="goal-arrow">↓ climb ↓</div>
+      <div class="goal"><span class="goal-label">TARGET</span><span id="target-word" class="goal-word"></span></div>
+      <span id="par-label" class="par"></span>
+    </div>
+    <div id="ladder" class="ladder"></div>
+    <p id="hint" class="hint"></p>
+    <div class="entry">
+      <input id="word-input" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="5">
+      <button id="climb-btn" class="big">Climb ⏎</button>
+    </div>
+    <p id="message" class="message"></p>
+    <div id="keys" class="keys"></div>
+  </section>
+
+  <!-- Game over screen -->
+  <section id="screen-end" hidden>
+    <div class="card">
+      <h2>🏆 You reached the top!</h2>
+      <p class="final-score-line">Total score: <strong id="final-score">0</strong></p>
+      <p>Best ladder: <strong id="final-best">—</strong></p>
+      <div id="final-rows"></div>
+      <button id="again-btn" class="big">↻ Climb again</button>
+    </div>
+  </section>
+
+  <footer>Letter Ladder — a small original word game. No install, no network, just letters.</footer>
+</main>
+<script type="module" src="src/game.js"></script>
+<script>
+// On-screen letter tiles (A–Z + backspace), built here so game.js stays lean.
+const keys = document.getElementById('keys');
+'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach((k) => {
+  const b = document.createElement('button');
+  b.textContent = k; b.dataset.k = k.toLowerCase();
+  keys.appendChild(b);
+});
+const back = document.createElement('button');
+back.textContent = '⌫'; back.dataset.k = 'back'; back.className = 'wide';
+keys.appendChild(back);
+</script>
+</body>
+</html>
